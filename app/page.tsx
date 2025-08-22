@@ -40,8 +40,8 @@ export default function Home() {
             name: item[1],
           }));
           setCurrencies(list);
-          const defaultFrom = list.find(c => c.code === "USD")?.name || "USD";
-          const defaultTo = list.find(c => c.code === "JPY")?.name || "JPY";
+          const defaultFrom = list.find((c: Currency) => c.code === "USD")?.name || "USD";
+          const defaultTo = list.find((c: Currency) => c.code === "JPY")?.name || "JPY";
           setSearchFrom(defaultFrom);
           setSearchTo(defaultTo);
         }
@@ -51,7 +51,7 @@ export default function Home() {
     const storedHist = JSON.parse(localStorage.getItem("history") || "[]");
     setFavorites(storedFav);
     setHistory(storedHist);
-  }, []);
+  }, [API_KEY]);
 
   const convertCurrency = async () => {
     const res = await fetch(
@@ -71,7 +71,7 @@ export default function Home() {
   };
 
   const addFavorite = () => {
-    const fav = { code: fromCurrency, name: currencies.find(c => c.code === fromCurrency)?.name || fromCurrency };
+    const fav = { code: fromCurrency, name: currencies.find((c: Currency) => c.code === fromCurrency)?.name || fromCurrency };
     if (!favorites.some(f => f.code === fav.code)) {
       const newFav = [...favorites, fav];
       setFavorites(newFav);
@@ -89,8 +89,8 @@ export default function Home() {
     setFromCurrency(toCurrency);
     setToCurrency(temp);
 
-    const fromName = currencies.find(c => c.code === toCurrency)?.name || toCurrency;
-    const toName = currencies.find(c => c.code === temp)?.name || temp;
+    const fromName = currencies.find((c: Currency) => c.code === toCurrency)?.name || toCurrency;
+    const toName = currencies.find((c: Currency) => c.code === temp)?.name || temp;
     setSearchFrom(fromName);
     setSearchTo(toName);
     convertCurrency();
@@ -122,7 +122,10 @@ export default function Home() {
             <input
               placeholder="Search currency..."
               value={searchFrom}
-              onFocus={() => setShowFromDropdown(true)}
+              onFocus={() => {
+                setSearchFrom("");
+                setShowFromDropdown(true);
+              }}
               onBlur={() => setTimeout(() => setShowFromDropdown(false), 200)}
               onChange={e => setSearchFrom(e.target.value)}
               className={styles.searchInput}
@@ -153,7 +156,10 @@ export default function Home() {
             <input
               placeholder="Search currency..."
               value={searchTo}
-              onFocus={() => setShowToDropdown(true)}
+              onFocus={() => {
+                setSearchTo("");
+                setShowToDropdown(true);
+              }}
               onBlur={() => setTimeout(() => setShowToDropdown(false), 200)}
               onChange={e => setSearchTo(e.target.value)}
               className={styles.searchInput}
@@ -200,7 +206,7 @@ export default function Home() {
                   className={styles.convertBtn}
                   onClick={() => {
                     setFromCurrency(f.code);
-                    const selected = currencies.find(c => c.code === f.code);
+                    const selected = currencies.find((c: Currency) => c.code === f.code);
                     if (selected) setSearchFrom(`${selected.code} - ${selected.name}`);
                     convertCurrency();
                   }}

@@ -1,3 +1,4 @@
+
 .page {
   font-family: Arial, sans-serif;
   min-height: 100vh;
@@ -13,6 +14,7 @@
   border-radius: 12px;
   width: 400px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  color: #000; 
 }
 
 .title {
@@ -43,7 +45,7 @@
   width: 100%;
   border-radius: 6px;
   border: 1px solid #ccc;
-  color: #ffffff;
+  /* color: #000000; */
 }
 
 .customSelect {
@@ -112,6 +114,10 @@
 
 .section {
   margin-top: 24px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
 }
 
 .favContainer {
@@ -122,8 +128,10 @@
 
 .historyItem {
   margin: 4px 0;
-  padding: 4px 6px;
-  border-bottom: 1px solid #ccc;
+  padding: 8px 10px;
+  border-bottom: 1px dashed #ccc;
+  background-color: #fff;
+  border-radius: 4px;
 }
 
 .clearBtn {
